@@ -609,7 +609,7 @@ function App() {
   async function copyAdobe(value: string, field: "title" | "keywords") {
     await navigator.clipboard.writeText(value);
     setCopiedField(field);
-    showNotice("Copied!");
+    showNotice("コピーしました！");
     window.setTimeout(() => setCopiedField(null), 1500);
   }
 
@@ -893,39 +893,39 @@ function App() {
           <section className="adobe-panel">
             <div className="adobe-toolbar">
               <a className="external-link-button" href="https://contributor.stock.adobe.com/" target="_blank" rel="noreferrer">
-                Open Adobe Stock Contributor <span aria-hidden="true">↗</span>
+                Adobe Stock Contributorを開く <span aria-hidden="true">↗</span>
               </a>
-              <button className="secondary-button" onClick={runGenerateAdobe}>Generate Adobe Stock</button>
+              <button className="secondary-button" onClick={runGenerateAdobe}>Adobe用を生成</button>
             </div>
 
             <div className="adobe-card">
               <div className="output-head">
                 <div>
-                  <label>Adobe Title</label>
-                  <small>{generated.adobeTitle.length}/200 characters</small>
+                  <label>Adobeタイトル</label>
+                  <small>{generated.adobeTitle.length}/200文字</small>
                 </div>
                 <button className="ghost-button" onClick={() => copyAdobe(generated.adobeTitle, "title")}>
-                  {copiedField === "title" ? "Copied!" : "Copy Title"}
+                  {copiedField === "title" ? "コピーしました！" : "タイトルをコピー"}
                 </button>
               </div>
               <input
                 value={generated.adobeTitle}
                 maxLength={200}
                 onChange={(event) => updateGenerated("adobeTitle", event.target.value)}
-                placeholder="Generate from Etsy title, theme, motifs, and art style"
+                placeholder="Etsyのタイトル・テーマ・モチーフ・アートスタイルから生成"
               />
             </div>
 
             <div className="adobe-card">
               <div className="output-head">
                 <div>
-                  <label>Adobe Keywords</label>
+                  <label>Adobeキーワード</label>
                   <small>
-                    {countKeywords(generated.adobeKeywords)} keywords / {Math.max(0, 49 - countKeywords(generated.adobeKeywords))} remaining
+                    {countKeywords(generated.adobeKeywords)}個 / 残り{Math.max(0, 49 - countKeywords(generated.adobeKeywords))}個
                   </small>
                 </div>
                 <button className="ghost-button" onClick={() => copyAdobe(generated.adobeKeywords, "keywords")}>
-                  {copiedField === "keywords" ? "Copied!" : "Copy Keywords"}
+                  {copiedField === "keywords" ? "コピーしました！" : "キーワードをコピー"}
                 </button>
               </div>
               <textarea
@@ -933,7 +933,7 @@ function App() {
                 onChange={(event) => updateGenerated("adobeKeywords", event.target.value)}
                 placeholder="clipart, png, watercolor, halloween, ghost, tea party..."
               />
-              <small>Minimum 5, maximum 49. Keep comma-separated keywords.</small>
+              <small>最小5個・最大49個。カンマ区切りで入力してください。</small>
             </div>
           </section>
         )}
